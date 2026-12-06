@@ -1,5 +1,6 @@
 package com.colitoy.nuorderingsystem;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -24,18 +25,22 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        EditText etUsername = findViewById(R.id.editTextTextEmailAddress);
-        EditText etPassword = findViewById(R.id.editTextTextPassword);
-        Button btnLogin = findViewById(R.id.button);
+        EditText edtUsername = findViewById(R.id.edtUsername);
+        EditText edtPassword = findViewById(R.id.edtPassword);
+        Button btnLogin = findViewById(R.id.btnLogin);
 
         btnLogin.setOnClickListener(v -> {
-            String username = etUsername.getText().toString().trim();
-            String password = etPassword.getText().toString().trim();
+            String username = edtUsername.getText().toString().trim();
+            String password = edtPassword.getText().toString();
 
-            if (username.isEmpty() || password.isEmpty()) {
-                Toast.makeText(MainActivity.this, "Please enter username and password", Toast.LENGTH_SHORT).show();
+            if (username.equals("student") && password.equals("12345")) {
+                Toast.makeText(MainActivity.this, "Login Successful!", Toast.LENGTH_SHORT).show();
+
+                Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
+                intent.putExtra("username", username);
+                startActivity(intent);
             } else {
-                Toast.makeText(MainActivity.this, "Login Successful! Welcome, " + username, Toast.LENGTH_SHORT).show();
+                Toast.makeText(MainActivity.this, "Invalid username or password!", Toast.LENGTH_SHORT).show();
             }
         });
     }
