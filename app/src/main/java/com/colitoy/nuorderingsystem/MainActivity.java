@@ -25,23 +25,49 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        EditText edtUsername = findViewById(R.id.edtUsername);
+        setContentView(R.layout.activity_main);
+
+        EditText edtName = findViewById(R.id.edtName);
+        EditText edtAddress = findViewById(R.id.edtAddress);
+        EditText edtEmail = findViewById(R.id.edtEmail);
+        EditText edtContact = findViewById(R.id.edtContact);
         EditText edtPassword = findViewById(R.id.edtPassword);
-        Button btnLogin = findViewById(R.id.btnLogin);
+        EditText edtConfirmPassword = findViewById(R.id.edtConfirmPassword);
 
-        btnLogin.setOnClickListener(v -> {
-            String username = edtUsername.getText().toString().trim();
+        Button btnRegister = findViewById(R.id.btnRegister);
+
+
+        btnRegister.setOnClickListener(v -> {
+            String name = edtName.getText().toString().trim();
+            String address = edtAddress.getText().toString().trim();
+            String email = edtEmail.getText().toString().trim();
+            String contact = edtContact.getText().toString().trim();
             String password = edtPassword.getText().toString();
+            String confirm = edtConfirmPassword.getText().toString();
 
-            if (username.equals("student") && password.equals("12345")) {
-                Toast.makeText(MainActivity.this, "Login Successful!", Toast.LENGTH_SHORT).show();
+            if (name.isEmpty() || address.isEmpty() ||
+                    !android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches() ||
+                    !contact.matches("09[0-9]{9}") ||
+                    !password.equals(confirm) || password.length() < 6) {
 
-                Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
-                intent.putExtra("username", username);
-                startActivity(intent);
-            } else {
-                Toast.makeText(MainActivity.this, "Invalid username or password!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Check all fields", Toast.LENGTH_SHORT).show();
+                return;
             }
+
+            Bundle b = new Bundle();
+            b.putString("name", name);
+            b.putString("address", address);
+            b.putString("email", email);
+            b.putString("contact", contact);
+
+            Intent i = new Intent(this, ProfileActivity.class);
+            i.putExtras(b);
+            startActivity(i);
         });
+
+
+
+
+
     }
 }
